@@ -1,0 +1,1 @@
+let toastStack = document.getElementById('toastStack');

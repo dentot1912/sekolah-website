@@ -1,0 +1,116 @@
+@php
+    $redirectUrl = '/'; // default
+
+    if (auth()->check()) {
+        if (auth()->user()->role === 'admin') {
+            $redirectUrl = route('dashboard'); // halaman admin
+        } elseif (auth()->user()->role === 'user') {
+            $redirectUrl = route('users.index'); // halaman user
+        }
+    }
+@endphp
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>403 - Forbidden | {{ $school->school }}</title>
+  <link rel="shortcut icon" href="{{ asset('frontend/logoh-removebg.png') }}" type="image/x-icon">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to right, #f87171, #fca5a5);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .error-container {
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .error-code {
+      font-size: clamp(4rem, 15vw, 8rem);
+      font-weight: 800;
+      margin: 0;
+      text-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+      animation: shake 1.5s infinite;
+    }
+
+    .error-message {
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      margin-bottom: 1rem;
+      animation: slideDown 1.2s ease-in-out;
+    }
+
+    .error-desc {
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .btn-back {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      background: #fff;
+      color: #ef4444;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+
+    .btn-back:hover {
+      background: #f3f4f6;
+      transform: scale(1.05);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="error-container">
+    <h1 class="error-code">403</h1>
+    <h2 class="error-message">Access Forbidden</h2>
+    <p class="error-desc">
+      Sorry, you don’t have permission to access this page.<br>
+      If you think this is a mistake, please contact the administrator.
+    </p>
+    <a href="{{ $redirectUrl }}" class="btn-back">⬅ Go Back</a>
+  </div>
+</body>
+</html>
