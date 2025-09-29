@@ -1,4 +1,74 @@
 @extends('layouts.dash')
+@push('styles')
+<style>
+    .btn-primary {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        border: none;
+        width: 100%;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+        background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    }
+    
+    .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);
+    }
+    
+    .btn-secondary {
+        background: white;
+        color: #334155;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+        width: 100%;
+    }
+    
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        background: #f8fafc;
+        border-color: #cbd5e1;
+    }
+    
+    .btn-secondary:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .icon-spin {
+        transition: transform 0.3s ease;
+    }
+    
+    .btn-primary:hover .icon-spin {
+        transform: rotate(10deg);
+    }
+    
+    .btn-secondary:hover .icon-spin {
+        transform: rotate(-10deg);
+    }
+</style>
+@endpush
 @section('content')
 <div class="flex-1 p-6 overflow-y-auto">
     <!-- Profile Panel -->
@@ -41,9 +111,9 @@
 
             <!-- Foto -->
             <div class="flex flex-col items-center">
-                <img class="w-28 h-28 rounded-full border-4 border-gray-200 shadow-md" 
+                <img class="w-28 h-28 rounded-full border-4 border-gray-200 cursor-pointer shadow-md hover:scale-105 transition-all duration-300" 
                     src="{{ Auth::user()->profile ? asset('storage/'.Auth::user()->profile) : asset('frontend/logoh-removebg.png') }}" 
-                    alt="Profile Photo">
+                    alt="Profile Photo" onclick="openImage('{{ Auth::user()->profile ? asset('storage/'.Auth::user()->profile) : asset('frontend/logoh-removebg.png') }}')">
 
                 <!-- Nama & Email -->
                 <h3 class="font-semibold text-lg text-gray-900 mt-3">
@@ -204,11 +274,17 @@
                             >
                         </div>
                     </div>
-                    <div class="bg-gradient-to-b from-white to-gray-50 rounded-2xl shadow-md p-6 mt-4">
-                        <h2 class="font-bold text-xl text-gray-900">Account Actions</h2>
+                    <div class="mt-4">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-4">
-                            <button type="submit" class="bg-gray-400 hover:bg-gray-600 text-white px-5 py-2 rounded-lg shadow-md transition">💾 Save Appearance Settings</button>
-                            <button type="submit" name="reset_default" class="text-gray-900 hover:bg-gray-100 px-5 py-2 rounded-lg shadow-md transition">Reset to Default</button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fa-solid fa-floppy-disk icon-spin"></i>
+                                Save Settings
+                            </button>
+                            
+                            <button type="button" class="btn-secondary" onclick="document.getElementById('resetModal').classList.remove('hidden')">
+                                <i class="fa-solid fa-rotate-left icon-spin"></i>
+                                Reset to Default
+                            </button>
                         </div>
                     </div>
                 </form>
@@ -216,4 +292,76 @@
         </div>
     </div>
 </div>
+
+<!-- Modal -->
+<div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-md p-6">
+        <h2 class="text-lg font-bold text-gray-900 mb-3">Confirm Reset</h2>
+        <p class="text-gray-600 mb-6">Are you sure you want to reset your profile settings to default? This action cannot be undone.</p>
+
+        <div class="flex justify-end gap-3">
+            <!-- Cancel -->
+            <button type="button" 
+                onclick="document.getElementById('resetModal').classList.add('hidden')" 
+                class="px-4 py-2 rounded-lg border hover:bg-gray-100 transition">
+                Cancel
+            </button>
+
+            <!-- Confirm (submit form) -->
+            <form method="POST" action="{{ route('profileSave') }}">
+                @csrf
+                <input type="hidden" name="reset_default" value="1">
+                <button type="submit" 
+                    class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow-md transition">
+                    Yes, Reset
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Overlay -->
+<div id="imageModal" onclick="closeImage()" 
+        class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 transition-opacity duration-300 opacity-0">
+        
+        <div class="bg-white p-4 rounded-lg relative max-w-[90%] max-h-[90%] transform transition-transform duration-300 scale-95 flex items-center justify-center">
+            <button onclick="closeImage()" 
+                class="absolute -top-1 right-2 text-gray-500 hover:text-gray-900 text-2xl">&times;</button>
+            
+            <img id="modalImage" src="" alt="Preview" 
+                class="max-w-full max-h-[80vh] mx-auto my-4 rounded shadow-lg transition-all duration-300 transform scale-95 opacity-0">
+        </div>
+    </div>
+
+<script>
+    function openImage(src) {
+        const modal = document.getElementById("imageModal");
+        const img = document.getElementById("modalImage");
+        img.src = src;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        // animasi
+        setTimeout(() => {
+            modal.classList.add("opacity-100");
+            img.classList.remove("scale-95", "opacity-0");
+            img.classList.add("scale-100", "opacity-100");
+        }, 10);
+    }
+
+    function closeImage() {
+        const modal = document.getElementById("imageModal");
+        const img = document.getElementById("modalImage");
+
+        modal.classList.remove("opacity-100");
+        img.classList.remove("scale-100", "opacity-100");
+        img.classList.add("scale-95", "opacity-0");
+
+        setTimeout(() => {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }, 300);
+    }
+</script>
 @endsection

@@ -1,6 +1,72 @@
 @extends('layouts.dash')
 @push('styles')
 <link rel="stylesheet" type="text/css" href="https://unpkg.com/trix@2.0.8/dist/trix.css">
+<style>
+    .btn-primary {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+        border: none;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+        background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    }
+    
+    .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);
+    }
+    
+    .btn-secondary {
+        background: white;
+        color: #334155;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+    }
+    
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        background: #f8fafc;
+        border-color: #cbd5e1;
+    }
+    
+    .btn-secondary:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .icon-spin {
+        transition: transform 0.3s ease;
+    }
+    
+    .btn-primary:hover .icon-spin {
+        transform: rotate(10deg);
+    }
+    
+    .btn-secondary:hover .icon-spin {
+        transform: rotate(-10deg);
+    }
+</style>
 @endpush
 
 @push('scripts')
@@ -116,7 +182,10 @@
                         </div>
                     </div>
                 </div>
-                <button type="submit" class="bg-{{ $school->color }}-400 hover:bg-{{ $school->color }}-700 text-white px-5 py-2 rounded-xl shadow-md transition">💾 Save General Settings</button>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-floppy-disk icon-spin"></i>
+                    Save General Settings
+                </button>
             </form>
 
             <!-- Appearance -->
@@ -186,7 +255,10 @@
                         </div>
                     </div>
                 </div>
-                <button class="bg-{{ $school->color }}-400 hover:bg-{{ $school->color }}-700 text-white px-5 py-2 rounded-xl shadow-md transition">💾 Save Appearance Settings</button>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-floppy-disk icon-spin"></i>
+                    Save Appearance Settings
+                </button>
             </form>
 
             <!-- User Management -->
@@ -246,11 +318,13 @@
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-4 items-center justify-between">
                     <div class="flex gap-3 flex-wrap">
-                        <button class="bg-{{ $school->color }}-400 hover:bg-{{ $school->color }}-700 text-white px-4 py-2 rounded-xl shadow-md text-sm sm:text-base transition">
-                            💾 Save Settings
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-floppy-disk icon-spin"></i>
+                            Save Settings
                         </button>
-                        <button onclick="openItemModal()" class="border border-gray-300 text-gray-700 hover:bg-gray-100 px-4 py-2 rounded-xl shadow-sm text-sm sm:text-base transition">
-                            ➕ Add New Administrator
+                        <button type="button" class="btn-secondary" onclick="openItemModal()">
+                            <i class="fa-solid fa-plus icon-spin"></i>
+                            Add New Administrator
                         </button>
                     </div>
                     <div class="w-full sm:w-auto overflow-x-auto">

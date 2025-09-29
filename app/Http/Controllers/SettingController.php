@@ -119,7 +119,6 @@ class SettingController extends Controller
 
     public function photoUpdate(Request $request)
     {
-        
         $request->validate([
             'profile' => 'required|image|mimes:jpg,jpeg,png,gif|max:2048',
         ]);

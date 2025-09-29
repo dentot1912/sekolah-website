@@ -139,7 +139,7 @@
                         <a href="{{ route('slider') }}#" class="flex items-center px-3 py-2 rounded-md text-gray-500 hover:bg-gray-100 hover:shadow-lg transition {{ Request::is('slider') || Request::is('slider/*') ? 'bg-gray-100 shadow-lg border text-gray-900' : '' }}">
                             <i class="fa-solid fa-pager mr-3"></i>
                             Slider
-                            <span class="ml-auto bg-gradient-to-r from-red-600 to-red-500 text-white text-xs px-2 py-0.5 rounded">NEW</span>
+                            <!-- <span class="ml-auto bg-gradient-to-r from-red-600 to-red-500 text-white text-xs px-2 py-0.5 rounded -rotate-12">NEW</span> -->
                         </a>
                     </div>
 
@@ -172,22 +172,6 @@
 
                 <!-- Right -->
                 <div class="flex items-center gap-4">
-                    <!-- Notification -->
-                    <div class="relative">
-                        <button class="p-2 rounded-lg hover:bg-gray-100 hover:shadow-lg transition-colors text-gray-500">
-                            <i class="fas fa-bell"></i>
-                        </button>
-                        <span class="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-orange-500 border border-white"></span>
-                    </div>
-
-                    <div class="relative">
-                        <button class="p-2 rounded-lg hover:bg-gray-100 hover:shadow-lg transition-colors text-gray-500">
-                            <i class="fas fa-message"></i>
-                        </button>
-                        <span class="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-green-500 border border-white"></span>
-                    </div>
-
-                    <!-- Settings -->
                     <a href="{{ route('settings') }}" class="p-2 rounded-lg {{ Request::is('settings') ? 'bg-gray-100 shadow-lg px-6' : 'hover:bg-gray-100 hover:shadow-lg' }} transition-colors text-gray-500">
                         <i class="fa-solid fa-gear"></i>
                     </a>

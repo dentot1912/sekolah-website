@@ -29,7 +29,7 @@
       color: #fff;
       text-align: center;
       overflow: hidden;
-      background: linear-gradient(-45deg, #60a5fa, #3b82f6, #93c5fd, #2563eb);
+      background: linear-gradient(-45deg, #eeeeee, #222334);
       background-size: 400% 400%;
       animation: gradientShift 12s ease infinite;
       padding: 1rem;
@@ -71,7 +71,7 @@
       padding: 0.75rem 1.5rem;
       border-radius: 50px;
       background: #fff;
-      color: #3b82f6;
+      color: #222334;
       font-weight: 600;
       text-decoration: none;
       box-shadow: 0 4px 10px rgba(0,0,0,0.2);

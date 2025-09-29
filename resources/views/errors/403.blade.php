@@ -26,10 +26,12 @@
       justify-content: center;
       align-items: center;
       height: 100vh;
-      background: linear-gradient(to right, #f87171, #fca5a5);
       color: #fff;
       text-align: center;
       overflow: hidden;
+      background: linear-gradient(-45deg, #eeeeee, #222334);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
       padding: 1rem;
     }
 
@@ -67,7 +69,7 @@
       padding: 0.75rem 1.5rem;
       border-radius: 50px;
       background: #fff;
-      color: #ef4444;
+      color: #222334;
       font-weight: 600;
       text-decoration: none;
       box-shadow: 0 4px 10px rgba(0,0,0,0.2);
